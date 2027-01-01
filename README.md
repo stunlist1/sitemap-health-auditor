@@ -1,5 +1,7 @@
 # Sitemap Health & Indexability Auditor: Broken URLs, Noindex, Redirects
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stunlist1-sitemap-health-auditor-c7d5d668/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stunlist1-sitemap-health-auditor-c7d5d668)
+
 **Run it on Apify:** [Sitemap Health & Indexability Auditor](https://apify.com/prompt_teak/sitemap-health-auditor?utm_source=github.com&utm_medium=referral) · **Try it free in your browser:** [Free Sitemap Checker](https://sitemap.stunlist.com/?ref=github) (checks up to 25 sitemap URLs, no signup)
 
 Find any website's XML sitemaps automatically, list every URL in them, and audit each URL for the problems that quietly keep pages out of Google and Bing: **404 and 5xx errors, redirects, noindex tags, robots.txt blocks, and canonical tags that point somewhere else**. Schedule it to see which sitemap URLs were **added or removed** since the last run.

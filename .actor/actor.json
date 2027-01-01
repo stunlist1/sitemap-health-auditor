@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "sitemap-health-auditor",
+  "title": "Sitemap Health & Indexability Auditor: Broken URLs, Noindex",
+  "description": "Find a website's XML sitemaps automatically, list every URL, and audit each one for 404/5xx errors, redirects, noindex tags, robots.txt blocks, and canonical problems. Tracks URLs added or removed since the last run. Pay only for URLs found or audited.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Sitemap audit results",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "URL results",
+      "description": "One row per sitemap URL with status, redirects, indexability, canonical, issues and severity.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Per-site sitemap files, issue counts, status counts, changes since the last run, and charged events.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

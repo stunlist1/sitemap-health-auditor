@@ -1,0 +1,17 @@
+{
+  "name": "sitemap-health-auditor",
+  "version": "1.0.0",
+  "description": "Apify Actor that finds a website's sitemaps, lists every URL, and audits each one for broken pages, redirects, noindex, robots.txt blocks, and canonical problems.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/unit.test.js"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "dependencies": {
+    "apify": "^4.0.0"
+  }
+}

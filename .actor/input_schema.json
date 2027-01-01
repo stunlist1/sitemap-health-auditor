@@ -1,0 +1,128 @@
+{
+  "title": "Sitemap Health & Indexability Auditor input",
+  "description": "Enter one or more websites or sitemap URLs. By default the Actor finds the sitemaps, lists the URLs, and audits each URL.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "startUrls"
+  ],
+  "properties": {
+    "startUrls": {
+      "title": "Websites or sitemap URLs",
+      "type": "array",
+      "description": "One website or sitemap URL per line, for example https://example.com or https://example.com/sitemap_index.xml. If you enter a website, the Actor reads robots.txt and common sitemap locations to find the sitemaps. Up to 100 per run.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://wordpress.org"
+        }
+      ]
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "audit (default): check every sitemap URL's HTTP status, redirects, robots.txt rules, noindex directives, canonical tag and title. extract: only list the URLs in the sitemaps (faster and cheaper).",
+      "enum": [
+        "audit",
+        "extract"
+      ],
+      "enumTitles": [
+        "Audit each URL (status, redirects, noindex, canonical)",
+        "Extract URLs only"
+      ],
+      "default": "audit"
+    },
+    "maxUrlsPerSite": {
+      "title": "Maximum URLs per site",
+      "type": "integer",
+      "description": "Stop after this many unique sitemap URLs per site. Default 500, maximum 50,000.",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "onlyIssues": {
+      "title": "Output only URLs with problems",
+      "type": "boolean",
+      "description": "Audit mode only. Save only rows with an error or warning (broken, redirected, noindex, blocked, canonical mismatch) and URLs added since the last run. Every audited URL is still charged, because every URL is still checked.",
+      "default": false
+    },
+    "detectChanges": {
+      "title": "Detect sitemap changes between runs",
+      "type": "boolean",
+      "description": "Remember the sitemap URLs of each site between runs (in a named key-value store). Later runs mark new URLs as added and output URLs that disappeared as removed. Schedule the Actor to monitor a site over time.",
+      "default": true
+    },
+    "checkIndexability": {
+      "title": "Check noindex, canonical and title",
+      "type": "boolean",
+      "description": "Audit mode only. Read each page's HTML head to check meta robots, X-Robots-Tag, canonical link and title. Turn off to check only HTTP status and redirects.",
+      "default": true
+    },
+    "urlContains": {
+      "title": "Only URLs containing",
+      "type": "array",
+      "description": "Keep only sitemap URLs that contain at least one of these strings. Wildcards are allowed, for example */blog/*.",
+      "editor": "stringList"
+    },
+    "urlNotContains": {
+      "title": "Skip URLs containing",
+      "type": "array",
+      "description": "Drop sitemap URLs that contain any of these strings, for example /tag/ or *.pdf.",
+      "editor": "stringList"
+    },
+    "includeUrlPatterns": {
+      "title": "Include URL regex patterns",
+      "type": "array",
+      "description": "Advanced: keep only URLs matching at least one regular expression.",
+      "editor": "stringList",
+      "sectionCaption": "Advanced"
+    },
+    "excludeUrlPatterns": {
+      "title": "Exclude URL regex patterns",
+      "type": "array",
+      "description": "Advanced: drop URLs matching any regular expression.",
+      "editor": "stringList"
+    },
+    "concurrency": {
+      "title": "Parallel page checks",
+      "type": "integer",
+      "description": "How many URLs to check at the same time. Default 8, maximum 30. Lower it for small servers.",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "requestTimeoutSecs": {
+      "title": "Request timeout (seconds)",
+      "type": "integer",
+      "description": "Timeout for each HTTP request. Default 20.",
+      "default": 20,
+      "minimum": 3,
+      "maximum": 120
+    },
+    "maxRetries": {
+      "title": "Retries",
+      "type": "integer",
+      "description": "Retries for timeouts, network errors, HTTP 429 and 5xx gateway errors, with backoff. Default 2.",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "maxSitemapFiles": {
+      "title": "Maximum sitemap files per site",
+      "type": "integer",
+      "description": "Limit on sitemap files read per site, including child sitemaps of an index. Default 300.",
+      "default": 300,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Optional. Use Apify Proxy or custom proxies if a site blocks requests from the Actor.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  }
+}

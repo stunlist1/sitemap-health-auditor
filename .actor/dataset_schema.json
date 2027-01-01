@@ -1,0 +1,216 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "record_type": {
+        "type": "string",
+        "description": "page_audit, sitemap_url, removed_url, or site_error."
+      },
+      "site": {
+        "type": "string",
+        "description": "The website or sitemap URL that was processed."
+      },
+      "url": {
+        "type": "string",
+        "description": "The URL listed in the sitemap."
+      },
+      "status_code": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Final HTTP status code after redirects."
+      },
+      "final_url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "URL after following redirects."
+      },
+      "redirect_count": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Number of redirects followed."
+      },
+      "content_type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Response content type."
+      },
+      "response_time_ms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Time to fetch the page, including retries."
+      },
+      "x_robots_tag": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "X-Robots-Tag response header, if present."
+      },
+      "meta_robots": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Meta robots directives found in the HTML head."
+      },
+      "canonical": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Canonical URL declared by the page."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Page title."
+      },
+      "indexable": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "True when the URL returns 200 without redirect, is not noindex, is not blocked by robots.txt, and does not canonicalize to another URL."
+      },
+      "issues": {
+        "type": "array",
+        "description": "Issue codes, e.g. not_found, server_error, redirect, noindex, blocked_by_robots_txt, canonical_to_other_url, missing_canonical, missing_title."
+      },
+      "severity": {
+        "type": "string",
+        "description": "ok, info, warning, or error."
+      },
+      "lastmod": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "lastmod value from the sitemap, if present."
+      },
+      "source_sitemap": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Sitemap file that listed this URL."
+      },
+      "change": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "added, unchanged, or removed compared with the previous run for this site."
+      },
+      "billable": {
+        "type": "boolean",
+        "description": "False for rows that are not charged (site errors, removed URLs, unreachable URLs)."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Error message, if any."
+      },
+      "checked_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Time the row was produced."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Sitemap URL audit",
+      "transformation": {
+        "fields": [
+          "url",
+          "status_code",
+          "severity",
+          "issues",
+          "indexable",
+          "final_url",
+          "canonical",
+          "title",
+          "meta_robots",
+          "change",
+          "lastmod",
+          "source_sitemap",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "status_code": {
+            "label": "Status",
+            "format": "number"
+          },
+          "severity": {
+            "label": "Severity",
+            "format": "text"
+          },
+          "issues": {
+            "label": "Issues",
+            "format": "array"
+          },
+          "indexable": {
+            "label": "Indexable",
+            "format": "boolean"
+          },
+          "final_url": {
+            "label": "Final URL",
+            "format": "link"
+          },
+          "canonical": {
+            "label": "Canonical",
+            "format": "link"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "meta_robots": {
+            "label": "Meta robots",
+            "format": "text"
+          },
+          "change": {
+            "label": "Change",
+            "format": "text"
+          },
+          "lastmod": {
+            "label": "Last modified",
+            "format": "text"
+          },
+          "source_sitemap": {
+            "label": "Source sitemap",
+            "format": "link"
+          },
+          "error": {
+            "label": "Error",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
